@@ -82,7 +82,6 @@ class nearby_hunter_class : public rclcpp::Node {
         geometry_msgs::msg::PoseStamped geo_pose_two;
 
         bool vehicle_zero_exists;
-
         bool vehicle_one_exists;
         bool vehicle_two_exists;
  
@@ -111,7 +110,8 @@ class nearby_hunter_class : public rclcpp::Node {
         custom_msgs::msg::Positioning vehicle_two;
         
         
-
+    //since nearby vehicle packg reads data from positioning, these variables are not needed because 
+    //the pose is read directly in meters, already converted and filtered
         float oriX;
         float oriY;
         float oriZ;
@@ -126,4 +126,5 @@ class nearby_hunter_class : public rclcpp::Node {
         float  yaw_hunter_zero;
     
         int utm_zone;
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
 };

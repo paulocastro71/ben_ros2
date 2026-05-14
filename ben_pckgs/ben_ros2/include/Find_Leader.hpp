@@ -26,9 +26,9 @@ using namespace std::chrono_literals;
 #include <tf2_ros/transform_listener.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
 #include <tf2_ros/buffer.h>
-#include "custom_msgs/msg/pose_array.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/paulo/ros2_ws/install/custom_msgs/include/custom_msgs",
-#include "custom_msgs/msg/positioning_array.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/paulo/ros2_ws/install/custom_msgs/include/custom_msgs",
-#include "custom_msgs/msg/positioning.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/paulo/ros2_ws/install/custom_msgs/include/custom_msgs",
+#include "custom_msgs/msg/pose_array.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/user/ros2_ws/install/custom_msgs/include/custom_msgs",
+#include "custom_msgs/msg/positioning_array.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/user/ros2_ws/install/custom_msgs/include/custom_msgs",
+#include "custom_msgs/msg/positioning.hpp" // Adicionar a includePath em c_cpp_properties.json ---> "/home/user/ros2_ws/install/custom_msgs/include/custom_msgs"
 
 
 
@@ -41,9 +41,11 @@ using std::placeholders::_2;
 using std::placeholders::_3;
 
 class finding_leader_hunter_class : public rclcpp::Node {
+    
     public:
     finding_leader_hunter_class();
     ~finding_leader_hunter_class();
+
     //calback to get nearby vehicles motion state
     void Nearby_Hunter_Callback(const custom_msgs::msg::PositioningArray msg);
 

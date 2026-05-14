@@ -16,9 +16,9 @@ void Enable_Response(const std::shared_ptr<std_srvs::srv::SetBool::Request> requ
 
 
 adaptive_cruise_control_hunter_class::adaptive_cruise_control_hunter_class()
-: Node("AdaptiveCruiseControlHunter")
-{
- //SUBSCRIBERS 
+: Node("AdaptiveCruiseControlHunter"){
+
+//SUBSCRIBERS 
     //Leader Pose and Speed
     LeaderSub = this->create_subscription<custom_msgs::msg::Positioning>("leader_pose", 1, std::bind(&adaptive_cruise_control_hunter_class::Leader_Callback, this, _1));
     
@@ -50,7 +50,7 @@ adaptive_cruise_control_hunter_class::adaptive_cruise_control_hunter_class()
     
     RCLCPP_INFO(rclcpp::get_logger("rclcpp"), "ACC SERVER READY");
 
-//INITS
+    //INITS
     enable_acc=false;
     x_robot = 0.0;
     y_robot = 0.0;
@@ -92,8 +92,6 @@ void adaptive_cruise_control_hunter_class::Pose_Callback(const geometry_msgs::ms
     float OriZ=pose_received->pose.orientation.z;
     float OriW=pose_received->pose.orientation.w;
 
-    lat_hunter=latitude;
-    long_hunter=longitude;
 
     //Quaternion -> EULER Orientation
     phi_robot = atan2(2*(OriX*OriY + OriZ*OriW),1-2*(OriY*OriY + OriZ*OriZ));

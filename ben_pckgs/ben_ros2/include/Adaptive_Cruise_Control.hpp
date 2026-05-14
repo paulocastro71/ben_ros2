@@ -46,11 +46,11 @@ using std::placeholders::_3;
 #define WHEEL_TRACK 0.605
 
 //ACC PARAMETERS
-#define MINIMUM_SAFE_DISTANCE 1.5 //independent of velocity
-#define TARGET_HEADWAY_TIME 1.5   //time interval between host and leader
-#define MINIMUM_ACC_VELOCITY 0.1  //threshold to deactivate ACC mode
+#define MINIMUM_SAFE_DISTANCE 1.5 //minimum distance that should be kept (independent of speed)
+#define TARGET_HEADWAY_TIME 1.5   //desired time interval between host and leader
+#define MINIMUM_ACC_VELOCITY 0.1  //speed threshold to deactivate ACC mode
 
-
+//Aux variables to ROS2 SERVICE
 bool enable_global;
 bool request_received;
 
@@ -73,6 +73,9 @@ class adaptive_cruise_control_hunter_class : public rclcpp::Node {
         //Switch Modes
         void setEnableACC(bool a);
         
+        //////////////////////////////////////////////////////////////////////////////////////////////
+        //ROS2 Callbacks
+
         //Leader Pose relative to Host
         void Leader_Callback(const custom_msgs::msg::Positioning::ConstPtr& leader_info_received);
         
@@ -81,13 +84,14 @@ class adaptive_cruise_control_hunter_class : public rclcpp::Node {
 
         //Leader Speed
         void Pose_Callback(const geometry_msgs::msg::PoseStamped::ConstPtr& pose_received);
-    
+        /////////////////////////////////////////////////////////////////////////////////////////////
 
 
         //FLAGS
         bool received_position;
         bool enable_acc;
-        bool leader_pose_received;;
+        bool leader_pose_received;
+
         //PARAM
         float timestep;
         float sim_timestep;
@@ -98,8 +102,11 @@ class adaptive_cruise_control_hunter_class : public rclcpp::Node {
         float safety_gain;
         float lambda_v;
 
+
     private:
+
     //SUBSCRIBERS
+
         //Leader pose realtive to host
         rclcpp::Subscription<custom_msgs::msg::Positioning>::SharedPtr LeaderSub;
 
@@ -111,7 +118,6 @@ class adaptive_cruise_control_hunter_class : public rclcpp::Node {
        rclcpp::Service<std_srvs::srv::SetBool>::SharedPtr service;
 
     //PUBLISHERS
-        //PUBLISHERS
         rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr VelPublisher;
         rclcpp::Publisher<std_msgs::msg::Float32>::SharedPtr RelDistPublisher;
         rclcpp::Publisher<std_msgs::msg::Float32>::SharedPtr SafeDistPublisher;
@@ -147,18 +153,6 @@ class adaptive_cruise_control_hunter_class : public rclcpp::Node {
         float last_x_acc;
         float last_y_acc;
         bool following;
-    
-    //GPS - VARS NOT IN USE now
-        double lat_hunter;
-        double long_hunter;
-        double lat_leader;
-        double long_leader;
-        float roll_hunter;
-        float roll_leader;
-        double lat_hunter_old;
-        double long_hunter_old;
-        
-        bool first_cycle;
  
 };
 
